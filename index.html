@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160f25">
+<title>Для Жазик ❤️</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:#fff7f2;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#49304e 0%,#21172f 45%,#100d1d 100%);display:grid;place-items:center;overflow:hidden;padding:24px}
+.stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars:before,.stars:after{content:"";position:absolute;inset:-50%;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 55% 75%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 85% 65%,#fff 50%,transparent 60%);background-size:260px 240px;opacity:.5;animation:twinkle 5s ease-in-out infinite alternate}
+.stars:after{transform:translate(80px,40px);opacity:.25;animation-delay:2s}
+@keyframes twinkle{to{opacity:.9;transform:translateY(-12px)}}
+.card{position:relative;width:min(100%,440px);padding:36px 26px 30px;text-align:center;border:1px solid #ffffff2b;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 80px #0008;backdrop-filter:blur(10px);animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.moon{font-size:42px;margin-bottom:12px;filter:drop-shadow(0 0 18px #f5d6ff)}
+.small{font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e8c9dd}
+h1{font-size:clamp(34px,9vw,48px);font-weight:normal;margin:14px 0 12px;color:#ffe2ed}
+p{font-size:18px;line-height:1.65;color:#f7eaf1;margin:14px 0}
+.heart{font-size:30px;display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+button{border:0;border-radius:999px;padding:15px 24px;margin:10px 5px 0;font-size:16px;font-weight:bold;cursor:pointer;background:#f4c5d8;color:#3b2035;box-shadow:0 8px 25px #0003;transition:.2s}
+button:hover{transform:translateY(-2px);background:#ffe0eb}
+#answer{display:none;margin-top:20px;padding:18px;border-radius:18px;background:#ffffff14;color:#ffe5ef;font-size:19px;line-height:1.5}
+.foot{font:12px Arial,sans-serif;color:#d7bfd0;margin-top:26px}
+.float{position:fixed;bottom:-30px;font-size:18px;opacity:0;animation:floatup 8s linear infinite}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="hearts" id="hearts"></div>
+<main class="card">
+  <div class="moon">🌙</div>
+  <div class="small">маленькое послание для тебя</div>
+  <h1>Жазик ❤️</h1>
+  <p>Иногда для счастья нужно совсем немного…<br>Тёплый вечер, приятная прогулка и человек, рядом с которым хочется улыбаться.</p>
+  <div class="heart">♡</div>
+  <p><strong>У меня к тебе один вопрос…</strong></p>
+  <p>Не хочешь ли ты провести один вечер со мной?<br>Просто прогуляться, поговорить, посмеяться и побыть вдвоём. ❤️</p>
+  <button onclick="yes()">Да, с удовольствием! ❤️</button>
+  <div id="answer">Тогда это свидание уже стало чуточку прекраснее. 🥰<br>Буду ждать нашей вечерней прогулки!</div>
+  <div class="foot">От Амань для Жазик ❤️</div>
+</main>
+<script>
+function yes(){document.getElementById('answer').style.display='block';for(let i=0;i<18;i++){const h=document.createElement('span');h.className='float';h.textContent=['❤','♡','💕'][i%3];h.style.left=Math.random()*100+'%';h.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}}
+</script>
+</body></html>
